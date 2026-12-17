@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BYAHE-KO | Home</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <a class="hero-location" href="maps.html">💬 Marilao, Bulacan</a>
+        <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+
+        <aside class="home-menu" aria-hidden="true">
+            <button class="home-menu-close" type="button" aria-label="Close menu">×</button>
+            <h2>BYAHE-KO</h2>
+            <a href="index.html">🏠 Home</a>
+            <a href="maps.html">💬 Route Chat</a>
+            <a href="about.html">ⓘ About</a>
+            <a href="settings.html">⚙️ Settings</a>
+        </aside>
+        <div class="menu-overlay"></div>
+        
+        <div class="hero-content">
+            <img class="hero-logo" src="bulacan-logo.jpg" alt="Official seal of Bulacan province">
+            <h1>BYAHE-KO<br><span>Bulacan Travel Guide</span></h1>
+            <div class="yellow-underline"></div>
+            <p class="hero-tagline">Your Bulacan route, from Marilao to San Miguel and beyond.</p>
+            
+            <div class="chat-container">
+                <form class="chat-input-wrapper" id="travel-form">
+                    <span class="chat-icon" aria-hidden="true">✨</span>
+                    <input type="text" class="chat-input" placeholder="Ask Route AI: from Marilao to San Miguel..." aria-label="Ask the route assistant">
+                    <button class="send-btn" type="submit" aria-label="Ask Route AI">➤</button>
+                </form>
+                <p class="chat-response" role="status"></p>
+            </div>
+        </div>
+    </section>
+
+    <section class="route-recommendation-section" aria-labelledby="route-recommendation-title">
+        <div class="route-recommendation-card">
+            <div class="route-recommendation-heading">
+                <h2 id="route-recommendation-title">Jeepney route helper</h2>
+                <p>Enter your starting town and destination for a chat-only route recommendation. No GPS is used. Jeepney routes and signboards are not verified here; please confirm with a local driver or terminal.</p>
+            </div>
+            <div class="route-chat-messages" id="route-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+            <form class="route-recommendation-form" id="route-recommendation-form">
+                <input type="text" id="route-recommendation-input" placeholder="e.g. Plaridel to Baliuag" aria-label="Starting town and destination for route recommendation" required>
+                <button type="submit">Recommend</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <span>🏠</span>
+            <span>Home</span>
+        </a>
+        <a href="maps.html" class="nav-item">
+            <span>💬</span>
+            <span>Chat</span>
+        </a>
+        <a href="about.html" class="nav-item">
+            <span>ⓘ</span>
+            <span>About</span>
+        </a>
+        <a href="settings.html" class="nav-item">
+            <span>⚙️</span>
+            <span>Settings</span>
+        </a>
+    </nav>
+
+    <script src="index.js" defer></script>
+    <script src="route-recommendation.js" defer></script>
+    <script src="chatbot.js" defer></script>
+</body>
+</html>

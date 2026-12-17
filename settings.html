@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | BYAHE-KO</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="utility-page">
+    <main class="utility-card settings-card">
+        <a class="back-link" href="index.html">← Back to Home</a>
+        <div class="utility-icon">⚙️</div>
+        <h1>Settings</h1>
+        <label class="setting-row">
+            <span>
+                <strong>Large text</strong>
+                <small>Increase text size</small>
+            </span>
+            <input id="large-text" type="checkbox">
+        </label>
+        <label class="setting-row">
+            <span>
+                <strong>High contrast</strong>
+                <small>Use stronger colors</small>
+            </span>
+            <input id="high-contrast" type="checkbox">
+        </label>
+        <button class="utility-button" id="reset-settings" type="button">Reset Settings</button>
+    </main>
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item"><span>🏠</span><span>Home</span></a>
+        <a href="maps.html" class="nav-item"><span>💬</span><span>Chat</span></a>
+        <a href="about.html" class="nav-item"><span>ⓘ</span><span>About</span></a>
+        <a href="settings.html" class="nav-item active"><span>⚙️</span><span>Settings</span></a>
+    </nav>
+    <script>
+        const largeText = document.getElementById('large-text');
+        const highContrast = document.getElementById('high-contrast');
+        const resetButton = document.getElementById('reset-settings');
+
+        function applySettings() {
+            document.body.classList.toggle('large-text', largeText.checked);
+            document.body.classList.toggle('high-contrast', highContrast.checked);
+            localStorage.setItem('travelSettings', JSON.stringify({
+                largeText: largeText.checked,
+                highContrast: highContrast.checked
+            }));
+        }
+
+        try {
+            const saved = JSON.parse(localStorage.getItem('travelSettings')) || {};
+            largeText.checked = Boolean(saved.largeText);
+            highContrast.checked = Boolean(saved.highContrast);
+        } catch (_) {}
+        applySettings();
+
+        largeText.addEventListener('change', applySettings);
+        highContrast.addEventListener('change', applySettings);
+        resetButton.addEventListener('click', () => {
+            largeText.checked = false;
+            highContrast.checked = false;
+            applySettings();
+        });
+    </script>
+    <script src="chatbot.js" defer></script>
+</body>
+</html>
